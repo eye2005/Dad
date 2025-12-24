@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Dad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, Helvetica, Lobster;
+            overflow: hidden;
+        }
+
+        /* Page Container */
+        .page {
+            min-height: 100vh;
+            width: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .page.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Page 1: Welcome Cover */
+        #page1 {
+            background: linear-gradient(135deg, #0f0c29 0%, #1e5198 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cover-content h1 {
+            font-size: 5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255,255,255,0.5); }
+            50% { text-shadow: 0 0 40px rgba(255,255,255,0.8), 0 0 60px rgba(255,255,255,0.6); }
+        }
+
+        .cover-content .subtitle {
+            font-size: 1.6em;
+            margin-bottom: 40px;
+            font-style: italic;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cover-content .details {
+            font-size: 2em;
+            margin: 40px 0;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 20px 60px;
+            margin-top: 50px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.4em;
+            font-weight: 600;
+            transition: all 0.4s;
+            cursor: pointer;
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+
+        /* Page 2: Letter */
+        #page2 {
+            background: linear-gradient(135deg, #92ffc0 0%, #002661 100%);
+        }
+
+        .letter-container {
+			margin-top:20px;
+            max-width: 850px;
+            width: 100%;
+            background: white;
+            padding: 70px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border-radius: 20px;
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-left: 5px solid #667eea;
+        }
+
+        .letter-header {
+            font-size: 2.8em;
+            color: #667eea;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .letter-body {
+            font-size: 1.25em;
+            line-height: 2.2;
+            color: #2d3748;
+            text-align: justify;
+        }
+
+        .letter-body p {
+            margin-bottom: 30px;
+        }
+
+        .letter-signature {
+            text-align: right;
+            margin-top: 60px;
+            font-style: italic;
+            font-size: 1.4em;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        /* Page 3: Memories - Single Memory View */
+        #page3 {
+            background: linear-gradient(135deg, #737dfe 0%, #ffcac9 100%);
+        }
+
+        .memory-viewer {
+			margin-top:20px;
+            max-width: 1100px;
+            width: 100%;
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            text-align: center;
+			max-height: 90vh;
+			overflow-y: auto;
+        }
+		
+		.memory-viewer::-webkit-scrollbar {
+			width: 8px;
+		}
+
+        .memory-counter {
+            font-size: 1.3em;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .memory-display {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .memory-display.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .memory-image {
+            flex: 0 0 45%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .memory-image img {
+			width: 100%;
+			height: 400px;
+			object-fit: cover;   
+			border-radius: 20px;
+		}
+
+        .memory-content {
+            flex: 1;
+            text-align: left;
+        }
+
+        .memory-content h2 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .memory-content p {
+            font-size: 1.3em;
+            line-height: 2;
+            color: #4a5568;
+        }
+
+        .memory-nav-buttons {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .memory-btn {
+            padding: 15px 40px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .memory-btn:hover:not(:disabled) {
+            background: #5568d3;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+        }
+
+        .memory-btn:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        /* Page 4: What You Mean */
+        #page4 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .meaning-container {
+            max-width: 1200px;
+            width: 100%;
+            padding: 40px;
+			max-height: 80vh;
+			overflow-y: auto;
+        }
+		
+		.meaning-container::-webkit-scrollbar {
+			width: 8px;
+		}
+
+		.meaning-container::-webkit-scrollbar-thumb {
+			background: rgba(255,255,255,0.6);
+			border-radius: 10px;
+		}
+
+		.meaning-container::-webkit-scrollbar-track {
+			background: transparent;
+		}
+
+        .meaning-title {
+            text-align: center;
+            font-size: 3.5em;
+            color: white;
+            margin-bottom: 60px;
+            font-weight: 700;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .meaning-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+			justify-items: center;
+        }
+
+        .meaning-card {
+            background: white;
+			width: 100%;
+			max-width: 350px;
+            padding: 45px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            transition: all 0.4s;
+            border-top: 5px solid #fa709a;
+        }
+
+        .meaning-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+        }
+
+        .meaning-card .icon {
+            font-size: 4em;
+            margin-bottom: 25px;
+        }
+
+        .meaning-card h3 {
+            font-size: 2em;
+            color: #fa709a;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .meaning-card p {
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: #4a5568;
+        }
+
+		/* Dad vs Technology Section */
+		#page5 {
+			background: linear-gradient(135deg, #ffd26f 0%, #3677ff 100%);
+		}
+
+		.dad-tech-single {
+			max-width: 1100px;
+			max-height: 800px;
+			margin-top: 20px;
+			width: 100%;
+			background: white;
+			padding: 50px;
+			border-radius: 25px;
+			box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+			text-align: center;
+			max-height: 90vh;
+			overflow-y: auto;
+		}
+		
+		.dad-tech-single::-webkit-scrollbar {
+			width: 8px;
+		}
+
+		.dad-tech-title {
+			font-size: 3em;
+			font-weight: 700;
+			color: #2d3748;
+		}
+
+		.dad-tech-subtitle {
+			color: #718096;
+			margin-bottom: 50px;
+			font-size: 1.2em;
+		}
+
+		.dad-tech-comparison {
+			position: relative;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 40px;
+		}
+
+		.side {
+			width: 40%;
+			text-align: center;
+		}
+
+		.side img {
+			width: 100%;
+			max-width: 280px;
+			height: 220px;
+			object-fit: cover;
+			border-radius: 18px;
+			margin-bottom: 20px;
+			transition: transform 0.4s ease, box-shadow 0.4s ease;
+			box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+		}
+		
+		.side img:hover {
+			transform: scale(1.05);
+			box-shadow: 0 18px 45px rgba(0,0,0,0.2);
+		}
+
+		.tech-side h3 {
+			color: #4a5568;
+		}
+
+		.dad-side h3 {
+			color: #667eea;
+		}
+
+		.side p {
+			font-size: 1.2em;
+			line-height: 1.6;
+			color: #2d3748;
+		}
+
+		.vs-text {
+			font-size: 2.5em;
+			font-weight: 700;
+			color: #a0aec0;
+		}
+		
+		.nav-arrow {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 65px;
+			height: 65px;
+			border-radius: 50%;
+			border: none;
+			cursor: pointer;
+			font-size: 2.2em;
+			font-weight: 600;
+			color: white;
+			background: linear-gradient(135deg, #667eea, #764ba2);
+			box-shadow: 0 15px 40px rgba(102,126,234,0.5);
+			transition: all 0.3s ease;
+			z-index: 10;
+		}
+
+		.nav-arrow:hover {
+			transform: translateY(-50%) scale(1.1);
+			box-shadow: 0 20px 55px rgba(102,126,234,0.7);
+		}
+
+		.left-arrow {
+			left: -35px;
+		}
+
+		.right-arrow {
+			right: -35px;
+		}
+
+		/* Counter */
+		.diff-counter {
+			display: block;
+			margin-top: 35px;
+			text-align: center;
+			font-size: 1.1em;
+			color: #718096;
+			font-weight: 600;
+		}
+
+		/* Navigation */
+		.dad-tech-nav {
+			margin-top: 50px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			gap: 30px;
+		}
+		
+		.diff-title {
+			font-size: 1.8em;
+			font-weight: 600;
+			color: #2d3748;
+			margin-bottom: 35px;
+			position: relative;
+		}
+
+		.diff-title::after {
+			content: "";
+			width: 70px;
+			height: 3px;
+			background: linear-gradient(135deg, #667eea, #764ba2);
+			display: block;
+			margin: 12px auto 0;
+			border-radius: 5px;
+		}
+
+		.dad-tech-nav button {
+			padding: 14px 40px;
+			font-size: 1.2em;
+			font-weight: 600;
+			border-radius: 50px;
+			border: none;
+			cursor: pointer;
+			background: linear-gradient(135deg, #667eea, #764ba2);
+			color: white;
+			box-shadow: 0 10px 25px rgba(102,126,234,0.4);
+			transition: transform 0.3s, box-shadow 0.3s;
+		}
+
+		.dad-tech-nav button:hover {
+			transform: translateY(-4px);
+			box-shadow: 0 15px 35px rgba(102,126,234,0.6);
+		}
+
+		#diffCounter {
+			font-size: 1.1em;
+			color: #718096;
+			font-weight: 600;
+		}
+
+		/* Mobile */
+		@media (max-width: 900px) {
+			.dad-tech-comparison {
+				flex-direction: column;
+			}
+			.side {
+				width: 100%;
+			}
+		}
+
+        /* Page 6: Final Surprise */
+        #page6 {
+            background: linear-gradient(135deg, #330006 0%, #121b67 100%);
+            color: white;
+            text-align: center;
+			padding: 50px;
+        }
+
+        .final-content {
+            max-width: 900px;
+			max-height: 90vh;
+			overflow-y: auto;
+        }
+		
+		.final-content::-webkit-scrollbar {
+			width: 8px;
+		}
+
+        .final-content h1 {
+            font-size: 3.5em;
+            margin-bottom: 40px;
+            font-weight: 700;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .final-content .final-message {
+            font-size: 1.5em;
+            line-height: 2.2;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .final-content .highlight {
+            font-size: 2.1em;
+            color: #ffd700;
+            margin: 50px 0;
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        .celebration-btn {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1a202c;
+            padding: 22px 70px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+            transition: all 0.4s;
+        }
+
+        .celebration-btn:hover {
+            transform: scale(1.08) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.6);
+        }
+
+        /* Navigation */
+        .nav-btn {
+            position: fixed;
+            bottom: 40px;
+            padding: 16px 35px;
+            background: rgba(255,255,255,0.95);
+            color: #667eea;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.15em;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .nav-btn:hover {
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        }
+
+        .prev-btn { 
+            left: 40px; 
+            display: none;
+        }
+        
+        .next-btn { 
+            right: 40px; 
+        }
+
+        .nav-btn.show {
+            display: block;
+        }
+
+        /* Page Indicator */
+        .page-indicator {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 1000;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: white;
+            width: 40px;
+            border-radius: 7px;
+            box-shadow: 0 0 15px rgba(255,255,255,0.6);
+        }
+
+        @media (max-width: 768px) {
+            .memory-display {
+                flex-direction: column !important;
+            }
+            
+            .memory-image {
+                flex: 0 0 100%;
+            }
+
+            .cover-content h1 {
+                font-size: 3em;
+            }
+
+            .letter-container,
+            .quiz-container,
+            .memory-viewer {
+                padding: 40px 30px;
+            }
+
+            .meaning-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-btn {
+                bottom: 20px;
+                padding: 12px 24px;
+                font-size: 20px;
+            }
+
+            .prev-btn { left: 20px; }
+            .next-btn { right: 20px; }
+        }
+    </style>
+</head>
+<body>
+	
+	<audio id="bgMusic" src="dad.mp3" loop></audio>
+
+    <!-- Page Indicator -->
+    <div class="page-indicator">
+        <div class="dot active" data-page="1" onclick="goToPage(1)"></div>
+        <div class="dot" data-page="2" onclick="goToPage(2)"></div>
+        <div class="dot" data-page="3" onclick="goToPage(3)"></div>
+        <div class="dot" data-page="4" onclick="goToPage(4)"></div>
+        <div class="dot" data-page="5" onclick="goToPage(5)"></div>
+        <div class="dot" data-page="6" onclick="goToPage(6)"></div>
+    </div>
+
+    <!-- Page 1: Welcome -->
+    <div class="page active" id="page1">
+        <div class="cover-content">
+            <h1>Happy Birthday, Dad</h1>
+            <p class="subtitle">A small gift made with love & warm wishes</p>
+            <p class="details" style="font-family: Garamond">Just For You 💞<br>Who means whole galaxy to us 🌌</p>
+            <button class="btn">Begin the Journey, Click Next ❤️</button>
+        </div>
+    </div>
+
+    <!-- Page 2: Letter -->
+    <div class="page" id="page2">
+        <div class="letter-container">
+            <h2 class="letter-header">A Letter For You!</h2>
+            <div class="letter-body">
+                <p style="font-family: Caveat">Dear Dad,</p>
+                <p>As I sit down to write this, I find myself searching for words big enough to capture what you mean to me. But perhaps the biggest truths are best said simply: Thank you for being you.</p>
+                <p>You've taught me that strength isn't about never falling—it's about getting back up with grace. You've shown me that love isn't just spoken—it's lived in a thousand quiet moments. Every sacrifice you made, every long day you worked, every time you put our family first—I saw it all, and it shaped who I am today.</p>
+                <p>You taught me to dream, but also to work. To be kind, but also to be strong. To respect others, but never to lose myself. I learned all of this not from long speeches or advice, but simply by watching how you live your life every day and the choices you make. Even today, when I face difficult moments or feel unsure about the path ahead, I find myself thinking about what you would do. Your actions continue to guide me, reminding me to stay honest, patient, and true to myself.</p>
+                <p>On this special day, I want you to know: I am who I am because of you. And I'm so proud to be your child.</p>
+            </div>
+            <div class="letter-signature">
+                With all our love,<br>
+                Netra & Family👑
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Memories -->
+    <div class="page" id="page3">
+        <div class="memory-viewer">
+            <div class="memory-counter">Memory <span id="memoryNum">1</span> of 10</div>
+            
+            <div class="memory-display" id="memoryDisplay">
+                <div class="memory-image">
+                    <img id="memoryImage" src="https://i.postimg.cc/gjzjHCNY/1.jpg"/>
+                </div>
+                <div class="memory-content">
+                    <h2 id="memoryTitle">My First Ride</h2>
+                    <p id="memoryText">No matter how old I get, I’ll always be your little girl, and you’ll always be my safe haven.</p>
+                </div>
+            </div>
+
+            <div class="memory-nav-buttons">
+                <button class="memory-btn" id="prevMemory" onclick="changeMemory(-1)" disabled>← Previous Memory</button>
+                <button class="memory-btn" id="nextMemory" onclick="changeMemory(1)">Next Memory →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: What You Mean -->
+    <div class="page" id="page4">
+        <div class="meaning-container">
+            <h2 class="meaning-title">What You Mean to Me</h2>
+            <div class="meaning-cards">
+                <div class="meaning-card">
+                    <div class="icon">👨‍👦</div>
+                    <h3>As a Father</h3>
+                    <p>You've been my first hero, my constant support, and my guiding light. You showed me what unconditional love looks like—not in words, but in actions, every single day.</p>
+                </div>
+                <div class="meaning-card">
+                    <div class="icon">📚</div>
+                    <h3>As a Teacher</h3>
+                    <p>Life's most important lessons didn't come from textbooks—they came from you. You taught me values, integrity, hard work, and compassion. These are gifts I'll carry forever.</p>
+                </div>
+                <div class="meaning-card">
+                    <div class="icon">⭐</div>
+                    <h3>As a Role Model</h3>
+                    <p>You set the standard for the kind of person I want to be. Your character, your strength, your kindness—these are the blueprints I follow. You didn't just tell me how to live; you showed me.</p>
+                </div>
+				<div class="meaning-card">
+                    <div class="icon">🛡️</div>
+                    <h3>As a Protector</h3>
+                    <p>You made the world feel safer just by being there. No fear ever felt too big when I knew you had my back.</p>
+                </div>
+				<div class="meaning-card">
+                    <div class="icon">🤝</div>
+                    <h3>As a Best Friend</h3>
+                    <p>Beyond being my father, you've been someone I can laugh with, talk to, and trust completely.</p>
+                </div>
+				<div class="meaning-card">
+                    <div class="icon">🌱</div>
+                    <h3>As a Silent Supporter</h3>
+                    <p>Even when you didn’t say much, your presence spoke louder than words. You were always there.</p>
+                </div>
+				<div class="meaning-card">
+                    <div class="icon">🔥</div>
+                    <h3>As an Inspiration</h3>
+                    <p>Your dedication, patience, and values inspire me to be better every day.</p>
+                </div>
+				<div class="meaning-card">
+                    <div class="icon">💪</div>
+                    <h3>As My Strength</h3>
+                    <p>When I feel weak, I remember your strength — and somehow, I find mine.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+	<!-- Page 5: Dad vs Technology -->
+	<div class="page" id="page5">
+		<div class="dad-tech-single">
+
+			<h2 class="dad-tech-title">Dad vs Technology</h2>
+			<p class="dad-tech-subtitle">
+				A light-hearted comparison between modern technology<br>
+            and the original all-in-one solution — <strong>Dad</strong>.
+			</p>
+			<h3 id="diffTitle" class="diff-title">Battery Life</h3>
+
+			<div class="dad-tech-comparison">
+			
+				<button class="nav-arrow left-arrow" onclick="prevDiff()">❮</button>
+				
+				<!-- Technology Side -->
+				<div class="side tech-side">
+					<img id="techImage" src="https://i.postimg.cc/QtWwnCYT/t1.png" alt="Technology">
+					<h3>Technology</h3>
+					<p id="techText">Needs charging twice a day</p>
+				</div>
+
+				<div class="vs-text">VS</div>
+
+				<!-- Dad Side -->
+				<div class="side dad-side">
+					<img id="dadImage" src="https://i.postimg.cc/HsGdHDQp/d1.png" alt="Dad">
+					<h3>Dad</h3>
+					<p id="dadText">Runs 24/7 without complaints</p>
+				</div>
+
+				<button class="nav-arrow right-arrow" onclick="nextDiff()">❯</button>
+
+			</div>
+
+			<span id="diffCounter" class="diff-counter">1 / 4</span>
+
+		</div>
+	</div>
+
+    <!-- Page 6: Final Surprise -->
+    <div class="page" id="page6">
+        <div class="final-content">
+            <h1>🎉 A Very Happy Birthday,<br> My SuperHero 🎉</h1>
+            <p class="final-message">As you celebrate another year of life, I want you to know that you are cherished beyond measure. Your love has been the root of everything good in my life.</p>
+            <p class="highlight">"No gift can match what you've given me."</p>
+            <p class="final-message">Here's to more memories, more laughter, and more years of having you as my guiding star. May this year bring you all the happiness you've given to others.</p>
+            <button class="celebration-btn" onclick="celebrate()">Thank You for Everything ❤️</button>
+        </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <button class="nav-btn prev-btn" onclick="prevPage()">↞</button>
+    <button class="nav-btn next-btn" onclick="nextPage()">↠</button>
+
+    <script>
+	let currentPage = 1;
+	const totalPages = 6;
+
+	let currentMemory = 0;
+	let quizAnswers = {};
+	const correctAnswers = {1:'A',2:'C',3:'B',4:'B',5:'A'};
+
+	const music = document.getElementById('bgMusic');
+	// This function will play music on first user interaction
+	function startMusic() {
+		music.play().catch(err => console.log('Autoplay blocked:', err));
+		// Remove listener after first play
+		document.body.removeEventListener('click', startMusic);
+		document.body.removeEventListener('touchstart', startMusic);
+	}
+
+	// Listen for clicks or touches anywhere on the page
+	document.body.addEventListener('click', startMusic);
+	document.body.addEventListener('touchstart', startMusic);
+
+	const memories = [
+	  {
+		title:"My First Hero",
+		text:"Dad, before the world taught me anything, you did. I admire the sacrifices you never spoke about — the long days, silent worries, and dreams you set aside so mine could grow. Without grand gestures or speeches, your actions taught me everything. You have always been my safe place, my guide, and my first hero.",
+		image: "https://i.postimg.cc/gjzjHCNY/1.jpg",
+		reverse:false
+	  },
+	  {
+		title:"My Forever Partner",
+		text:"Life with you has never been about perfection — it’s been about walking side by side through everything. From sharing quiet mornings to laughing over silly things, you make life feel lighter and warmer. You’re not just my husband — you’re my best friend, and I’m grateful every day that I get to walk through life with you.",
+		image: "https://i.postimg.cc/3NxrvgxW/2.jpg",
+		reverse:true
+	  },
+	  {
+		title:"The Legend in My Own Mind",
+		text:"Sure, I occasionally talk to myself in the mirror like I’m giving a motivational speech, and yes, I sometimes claim victory over the remote control, but that’s part of my charm. Here’s to celebrating every small win, laughing at my own mistakes, and being my favorite person to hang out with—even when no one else understands my jokes.",
+		image: "https://i.postimg.cc/NFFYMBdB/3.jpg",
+		reverse:false
+	  },
+	  {
+		title:"Always There for Us",
+		text:"What matters most to us is that you were always there — in big and small moments. From sharing laughter at the dinner table to standing strong when things aren’t easy, you give us your time and attention without hesitation. As a husband and a father, you remind us every day that love is not just about words, but about being there, consistently and wholeheartedly.",
+		image: "https://i.postimg.cc/0NvsSpVf/4.jpg",
+		reverse:true
+	  },
+	  {
+		title:"The Heart of Our Home",
+		text:"You don’t just provide for our family — you fill our home with warmth, laughter, and security. The way you care in quiet ways, the way you show up without being asked, and the way you hold us together means more than you realize. You make our home feel safe and loved.",
+		image: "https://i.postimg.cc/pTGb33PH/5.jpg",
+		reverse:true
+	  },
+	  {
+		title:"The Family ATM",
+		text:"To our official “human ATM” who always seems to have extra money when we go shopping — we love you so much! Life would feel very empty without Mom reminding you to fix little things around the house and me asking you the same questions again and again. You somehow manage both of us with patience and a smile, and for that alone, you deserve the biggest cake ever!",
+		image: "https://i.postimg.cc/mZnWjxdp/6.jpg",
+		reverse:true
+	  },
+	  {
+		title:"Official Nap Champion",
+		text:"I may not always have all the answers, but I do have the ability to find the perfect nap spot anywhere, anytime. Here’s to balancing responsibilities, avoiding unnecessary drama, and still managing to enjoy life’s little victories… like finishing the last slice of cake without anyone noticing.",
+		image: "https://i.postimg.cc/N0B3FQMB/7.jpg",
+		reverse:true
+	  },
+	  {
+		title:"Laughter and Strength",
+		text:"Your sense of humor brightens our days, even when life feels heavy. You remind us that joy is in the little moments — a shared joke, a playful tease, or a warm hug. As our husband and father, you balance strength with lightness, showing us how to face life with both courage and laughter.",
+		image: "https://i.postimg.cc/2ysJDDJ9/8.jpg",
+		reverse:true
+	  },
+	  {
+		title:"Growing Together",
+		text:"What I cherish most is not just who you are, but how we have grown together. Every year with you has taught me patience, understanding, and deeper love. We’ve changed, learned, and adapted — yet our bond has only become stronger. Walking this journey with you has made life richer in ways I never imagined.",
+		image: "https://i.postimg.cc/RVfCnVM3/9.jpg",
+		reverse:true
+	  },
+	  {
+		title:"Forever Grateful",
+		text:"As I grow and find my own path, I see how deeply your love has shaped who I am. Your support has always been quiet but constant, and in moments of doubt, your belief became my strength. Everything I am becoming carries a part of you. Thank you for being my anchor and my example.",
+		image: "https://i.postimg.cc/438XTY1j/10.jpg",
+		reverse:false
+	  }
+	];
+
+	/* ---------- PAGE NAVIGATION ---------- */
+	function goToPage(pageNum){
+	  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+	  document.getElementById('page'+pageNum).classList.add('active');
+
+	  document.querySelectorAll('.dot').forEach(d=>d.classList.remove('active'));
+	  document.querySelector(`.dot[data-page="${pageNum}"]`).classList.add('active');
+
+	  document.querySelector('.prev-btn').style.display = pageNum===1?'none':'block';
+	  document.querySelector('.next-btn').style.display = pageNum===totalPages?'none':'block';
+
+	  currentPage = pageNum;
+	}
+
+	function nextPage(){
+	  if(currentPage < totalPages) goToPage(currentPage+1);
+	}
+
+	function prevPage(){
+	  if(currentPage > 1) goToPage(currentPage-1);
+	}
+
+	/* ---------- MEMORY LOGIC ---------- */
+	function updateMemory(){
+	  const mem = memories[currentMemory];
+	  document.getElementById("memoryImage").src = mem.image;
+	  document.getElementById("memoryTitle").innerText = mem.title;
+	  document.getElementById("memoryText").innerText = mem.text;
+	  document.getElementById("memoryNum").innerText = currentMemory+1;
+
+	  const display = document.getElementById("memoryDisplay");
+	  display.classList.toggle("reverse", currentMemory % 2 !== 0);
+
+	  document.getElementById("prevMemory").disabled = currentMemory===0;
+	  document.getElementById("nextMemory").disabled = currentMemory===memories.length-1;
+	}
+
+	function changeMemory(dir){
+	  currentMemory += dir;
+	  updateMemory();
+	}
+
+	updateMemory();
+
+	/* ---------- DAD VS TECHNOLOGY ---------- */
+		const differences = [
+	  {
+		title: "Battery Life",
+		techText: "Needs charging twice a day",
+		dadText: "Runs 24/7 without complaints",
+		techImg: "https://i.postimg.cc/QtWwnCYT/t1.png",
+		dadImg: "https://i.postimg.cc/HsGdHDQp/d1.png"
+	  },
+	  {
+		title: "Navigation",
+		techText: "Gets confused with directions",
+		dadText: "Knows every shortcut Intuitively",
+		techImg: "https://i.postimg.cc/5tXR6jVG/t2.png",
+		dadImg: "https://i.postimg.cc/0jsWWfwQ/d2.png"
+	  },
+	  {
+		title: "Problem Solving",
+		techText: "Needs updates and restarts",
+		dadText: "Fixes problems with experience",
+		techImg: "https://i.postimg.cc/m2Tp7m4p/t3.png",
+		dadImg: "https://i.postimg.cc/QtpSTTn6/d3.png"
+	  },
+	  {
+		title: "Handling Stress",
+		techText: "Stops working when stressed",
+		dadText: "Stays calm no matter what",
+		techImg: "https://i.postimg.cc/c41Tv677/t4.png",
+		dadImg: "https://i.postimg.cc/t4wzv5Km/d4.png"
+	  }
+	];
+
+	let currentDiff = 0;
+
+	function updateDiff() {
+	  const d = differences[currentDiff];
+	  document.getElementById("diffTitle").innerText = d.title;
+	  document.getElementById("techText").innerText = d.techText;
+	  document.getElementById("dadText").innerText = d.dadText;
+	  document.getElementById("techImage").src = d.techImg;
+	  document.getElementById("dadImage").src = d.dadImg;
+	  document.getElementById("diffCounter").innerText =
+		`${currentDiff + 1} / ${differences.length}`;
+	}
+
+	function nextDiff() {
+	  if (currentDiff < differences.length - 1) {
+		currentDiff++;
+		updateDiff();
+	  }
+	}
+
+	function prevDiff() {
+	  if (currentDiff > 0) {
+		currentDiff--;
+		updateDiff();
+	  }
+	}
+
+	updateDiff();
+	
+	/* ---------- CELEBRATION ---------- */
+	function celebrate(){
+	  alert("🎉 Thank you for being the best Dad ever! 🎉");
+	}
+	</script>
+</body>
+</html>
